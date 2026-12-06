@@ -1,0 +1,32 @@
+# Surcouche production : ressources, rotation des logs, Redis borné.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  proxy:
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+    logging: *default-logging
+
+  api:
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 200
+    logging: *default-logging
+
+  db:
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 200
+    logging: *default-logging
+
+  cache:
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 100
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    logging: *default-logging
