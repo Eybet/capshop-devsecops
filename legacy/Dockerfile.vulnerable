@@ -1,0 +1,10 @@
+FROM python:3.9
+ARG API_TOKEN=tok_demo_0123456789abcdef
+WORKDIR /app
+COPY .env /app/.env
+COPY app.py .
+RUN pip install requests==2.25.0
+RUN rm /app/.env
+ENV API_TOKEN=$API_TOKEN
+EXPOSE 8080
+CMD ["python", "app.py"]

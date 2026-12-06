@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+secrets/
+*.tar
+sbom*.json
+__pycache__/
+*.pyc
+.venv/
+venv/
+README.md

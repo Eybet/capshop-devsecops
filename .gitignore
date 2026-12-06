@@ -1,0 +1,11 @@
+.env
+secrets/
+cosign.key
+*.tar
+sbom*.json
+x/
+*.tar
+legacy.tar
+cosign.key
+cosign.pub
+sbom*.json
